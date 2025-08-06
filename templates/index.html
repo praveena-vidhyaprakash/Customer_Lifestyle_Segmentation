@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Lifestyle Segmentation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 2rem;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    form {
+      background: #fff;
+      padding: 1.5rem;
+      margin: 2rem auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 0.7rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #e1ffe1;
+      border-left: 5px solid #28a745;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Customer Lifestyle Segmentation</h1>
+  <form method="POST">
+    <input type="number" name="visits_per_month" step="any" placeholder="Visits per month" required>
+    <input type="number" name="avg_monthly_spend" step="any" placeholder="Average monthly spend" required>
+    <input type="number" name="categories_visited" step="any" placeholder="Categories visited" required>
+    <input type="number" name="discount_usage" step="any" placeholder="Discount usage" required>
+    <input type="number" name="loyalty_score" step="any" placeholder="Loyalty score" required>
+    <button type="submit">Predict Lifestyle</button>
+  </form>
+
+  {% if cluster is not none %}
+  <div class="result">
+    <h3>Prediction Result</h3>
+    <p><strong>Cluster:</strong> {{ cluster }}</p>
+    <p><strong>Customer Type:</strong> {{ label }}</p>
+  </div>
+  {% endif %}
+</body>
+</html>
